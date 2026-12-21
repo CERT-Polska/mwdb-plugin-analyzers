@@ -1,0 +1,21 @@
+# repo
+.git/
+.github/
+.gitignore
+
+# extra files
+docs/
+rich_attributes/
+
+# Python artifacts
+__pycache__/
+build/
+venv/
+.venv/
+*.egg-info/
+*.py[cod]
+
+# IDE / tooling
+.idea/
+.vscode/
+.mypy_cache/

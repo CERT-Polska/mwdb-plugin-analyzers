@@ -1,0 +1,11 @@
+{{#value}}
+{{#section.header}}
+{{karton_id}} {{#jbxScore}}{{detection}}{{/jbxScore}} (score: {{score}}/100)
+{{/section.header}}
+{{#section}}
+{{#jbxReportButton}}{{karton_id}}{{/jbxReportButton}} {{#jbxExternalButton}}{{webid}}{{/jbxExternalButton}}
+
+**Threat name**: {{#threatname}}{{#jbxThreatBadge}}{{.}}{{/jbxThreatBadge}}{{/threatname}}{{^threatname}}(none){{/threatname}}
+
+{{/section}}
+{{/value}}

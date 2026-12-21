@@ -1,0 +1,12 @@
+# Python artifacts
+__pycache__/
+build/
+venv/
+.venv/
+*.egg-info/
+*.py[cod]
+
+# IDE / tooling
+.idea/
+.vscode/
+.mypy_cache/

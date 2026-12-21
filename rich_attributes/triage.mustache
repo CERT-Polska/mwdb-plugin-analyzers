@@ -1,0 +1,35 @@
+{{#value}}
+{{#section.header}}
+{{karton_id}} (Triage ID: [{{submission_id}}](https://private.tria.ge/{{submission_id}})) {{#triageScore}}{{analysis.score}}{{/triageScore}}
+{{/section.header}}
+{{#section}}
+
+**Verdict**: {{#analysis.tags}}{{#triageTag}}{{{.}}}{{/triageTag}}{{/analysis.tags}}{{^analysis.tags}}no verdict{{/analysis.tags}}
+{{#if}}{{extracted}}{{/if}}
+{{#then}}
+{{#collapse.header}}**Extracted configurations**{{/collapse.header}}
+{{#collapse}}
+{{#extracted}}
+```
+{{{. | prettyPrint}}}
+```
+{{/extracted}}
+{{/collapse}}
+{{/then}}
+{{#if}}{{targets}}{{/if}}
+{{#then}}
+**IOCs:**
+{{#targets}}
+{{#collapse.header}}`{{target}}` ({{tasks}}){{/collapse.header}}
+{{#collapse}}
+|Category|Value|
+|--------|-----|
+|domains | {{#iocs.domains}}{{#$arrayIndex}}, {{/$arrayIndex}}{{@.}}{{/iocs.domains}} |
+|IPs | {{#iocs.ips}}{{#$arrayIndex}}, {{/$arrayIndex}}{{@.}}{{/iocs.ips}} |
+|URLs | {{#iocs.urls}}{{#$arrayIndex}}, {{/$arrayIndex}}{{@.}}{{/iocs.urls}} |
+|Signatures | {{#signatures}}{{#indicator.type}}{{score | scoreToSeverity}}{{/indicator.type}}{{#indicator}}{{name}}{{/indicator}}{{/signatures}} |
+{{/collapse}}
+{{/targets}}
+{{/then}}
+{{/section}}
+{{/value}}
