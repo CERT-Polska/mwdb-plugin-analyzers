@@ -249,3 +249,5 @@ Extension points used by this plugin: `routes`, `capabilities`,
 
 This project is licensed under the [BSD 3-Clause license](LICENSE),
 Copyright (c) CERT Polska.
+
+<img width="1920" height="428" alt="image" src="https://github.com/user-attachments/assets/75d8d392-8f05-46af-a507-8919d75d3292" />
