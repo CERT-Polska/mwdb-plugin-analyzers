@@ -44,9 +44,7 @@ def joe_s3_client():
 
 def send_file_to_joesandbox(file: File) -> str:
     karton_config = KartonConfig(app_config.karton.config_path)
-    producer = Producer(
-        identity="mwdb.plugin.analyzers.joesandbox", config=karton_config
-    )
+    producer = Producer(identity="karton.mwdb", config=karton_config)
 
     file_stream = file.open()
 
