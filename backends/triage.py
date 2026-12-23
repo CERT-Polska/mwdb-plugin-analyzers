@@ -3,10 +3,9 @@ import logging
 from flask import g
 from karton.core import Config as KartonConfig
 from karton.core import Producer, Resource, Task
-from karton.core.backend import KartonBackend
-from karton.core.inspect import KartonState
 from karton.core.task import TaskPriority
 from mwdb.core.config import app_config
+from mwdb.core.karton import get_karton_state
 from mwdb.model import File
 
 logger = logging.getLogger("mwdb.plugin.analyzers.triage")
@@ -57,20 +56,12 @@ def get_latest_triage_analysis(file: File):
             "status": "finished",
         }
 
-    karton_config = KartonConfig(app_config.karton.config_path)
-    karton_backend = KartonBackend(karton_config)
-    karton_state = KartonState(karton_backend)
+    karton_state = get_karton_state()
+    analysis = karton_state.get_analysis(root_uid)
 
-    if root_uid not in karton_state.analyses:
-        return {
-            "karton_id": root_uid,
-            "status": "finished",
-        }
-
-    status = "running"
-    if len(karton_state.analyses[root_uid].crashed_tasks) != 0:
+    status = "finished"
+    if len(analysis.crashed_tasks) != 0:
         status = "crashed"
-    elif len(karton_state.analyses[root_uid].pending_tasks) == 0:
-        status = "finished"
-
+    if len(analysis.pending_tasks) != 0:
+        status = "running"
     return {"karton_id": root_uid, "status": status}
